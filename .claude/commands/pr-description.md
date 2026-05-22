@@ -1,0 +1,1 @@
+Read `e2e/.claude/artifacts/$ARGUMENTS/DESCRIPTIONS.md` and print only the **PR description** section (everything under `## PR description`), formatted as markdown ready to paste into GitHub. If the file does not exist, list the available run IDs by running `ls e2e/.claude/artifacts/` and tell the user which ones have a DESCRIPTIONS.md.
