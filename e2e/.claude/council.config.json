@@ -1,0 +1,70 @@
+{
+  "$schema": "./council.schema.json",
+  "project": {
+    "name": "qa-pipeline",
+    "appUnderTest": "demo-app",
+    "appBaseUrl": "http://localhost:3000",
+    "baseBranch": "main"
+  },
+  "scope": {
+    "writeAllowed": [
+      "e2e/tests/**",
+      "e2e/page-objects/**",
+      "e2e/fixtures/**",
+      "e2e/utils/**",
+      "e2e/bug_reports/**",
+      "e2e/.claude/artifacts/**"
+    ],
+    "writeForbidden": [
+      "apps/**",
+      ".github/**",
+      "docs/**",
+      "presentation/**"
+    ],
+    "readForbidden": [
+      ".env",
+      ".env.*",
+      "secrets.*",
+      "*.key",
+      "*.pem",
+      "*.pfx",
+      "*.p12"
+    ]
+  },
+  "paths": {
+    "artifactsRoot": "e2e/.claude/artifacts",
+    "bugReportsRoot": "e2e/bug_reports",
+    "testsRoot": "e2e/tests",
+    "pageObjectsRoot": "e2e/page-objects",
+    "fixturesRoot": "e2e/fixtures",
+    "utilsRoot": "e2e/utils"
+  },
+  "playwright": {
+    "project": "chromium",
+    "testFixtureImport": "../fixtures/authenticated-page",
+    "selectorPriority": [
+      "getByTestId",
+      "getByRole",
+      "getByLabel",
+      "getByText",
+      "getByPlaceholder",
+      "css"
+    ]
+  },
+  "pipeline": {
+    "modes": ["fast", "standard", "deep"],
+    "defaultMode": "standard",
+    "gates": [
+      { "after": "ARCHITECT", "name": "GATE 1 — Test Plan Review", "blocks": "ENGINEER" },
+      { "after": "HEALER", "name": "GATE 2 — Bug Report Review", "blocks": "SCRIBE" }
+    ],
+    "engineerSentinelMaxLoops": 3,
+    "healerRepairAttempts": 5
+  },
+  "policies": {
+    "noDatabaseAccess": true,
+    "noHardcodedCredentials": true,
+    "preserveExistingFiles": true,
+    "owaspTestingGuidelines": true
+  }
+}

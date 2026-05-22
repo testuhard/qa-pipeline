@@ -1,0 +1,21 @@
+{
+  "runId": "demo-001",
+  "mode": "standard",
+  "startedAt": "2026-05-22T14:00:00Z",
+  "updatedAt": "2026-05-22T14:42:00Z",
+  "completed": true,
+  "summary": "1 confirmed bug (delete-without-confirm), 6 test cases added, 2 page objects.",
+  "agents": [
+    { "name": "Inspector",        "status": "done", "note": "Diff analyzed, 4 verified elements, no SELECTOR-GATHERER needed" },
+    { "name": "SelectorGatherer", "status": "skipped", "note": "Elements verifiable inline" },
+    { "name": "Architect",        "status": "done", "note": "6 test cases (1 P0, 3 P1, 2 P2)" },
+    { "name": "Engineer",         "status": "done", "note": "2 spec files, 2 page objects" },
+    { "name": "Sentinel",         "status": "done", "note": "PASS on first audit, 0 violations" },
+    { "name": "Healer",           "status": "done", "note": "5 pass, 1 confirmed bug" },
+    { "name": "Scribe",           "status": "done", "note": "Branch qa/demo-001 prepared (push deferred for portfolio)" }
+  ],
+  "gates": [
+    { "name": "GATE 1 — Test Plan Review",  "status": "approved", "decidedAt": "2026-05-22T14:18:00Z" },
+    { "name": "GATE 2 — Bug Report Review", "status": "approved", "decidedAt": "2026-05-22T14:38:00Z" }
+  ]
+}

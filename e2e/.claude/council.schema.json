@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "qa-pipeline council config",
+  "description": "Central source of truth for hard constraints, paths, and pipeline behaviour. Every agent reads this at the start of its run.",
+  "type": "object",
+  "required": ["project", "scope", "paths", "playwright", "pipeline", "policies"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "appUnderTest", "appBaseUrl", "baseBranch"],
+      "properties": {
+        "name": { "type": "string" },
+        "appUnderTest": { "type": "string" },
+        "appBaseUrl": { "type": "string", "format": "uri" },
+        "baseBranch": { "type": "string" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["writeAllowed", "writeForbidden", "readForbidden"],
+      "properties": {
+        "writeAllowed": {
+          "type": "array",
+          "description": "Glob patterns the agents MAY write to.",
+          "items": { "type": "string" }
+        },
+        "writeForbidden": {
+          "type": "array",
+          "description": "Glob patterns the agents MUST NOT write to. Takes precedence over writeAllowed.",
+          "items": { "type": "string" }
+        },
+        "readForbidden": {
+          "type": "array",
+          "description": "Glob patterns the agents MUST NOT read, even for analysis (credentials, keys, env files).",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "required": ["artifactsRoot", "bugReportsRoot", "testsRoot", "pageObjectsRoot", "fixturesRoot", "utilsRoot"],
+      "properties": {
+        "artifactsRoot": { "type": "string" },
+        "bugReportsRoot": { "type": "string" },
+        "testsRoot": { "type": "string" },
+        "pageObjectsRoot": { "type": "string" },
+        "fixturesRoot": { "type": "string" },
+        "utilsRoot": { "type": "string" }
+      }
+    },
+    "playwright": {
+      "type": "object",
+      "required": ["project", "testFixtureImport", "selectorPriority"],
+      "properties": {
+        "project": { "type": "string" },
+        "testFixtureImport": { "type": "string" },
+        "selectorPriority": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "required": ["modes", "defaultMode", "gates", "engineerSentinelMaxLoops", "healerRepairAttempts"],
+      "properties": {
+        "modes": { "type": "array", "items": { "type": "string" } },
+        "defaultMode": { "type": "string" },
+        "gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["after", "name", "blocks"],
+            "properties": {
+              "after": { "type": "string" },
+              "name": { "type": "string" },
+              "blocks": { "type": "string" }
+            }
+          }
+        },
+        "engineerSentinelMaxLoops": { "type": "integer", "minimum": 1 },
+        "healerRepairAttempts": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "policies": {
+      "type": "object",
+      "properties": {
+        "noDatabaseAccess": { "type": "boolean" },
+        "noHardcodedCredentials": { "type": "boolean" },
+        "preserveExistingFiles": { "type": "boolean" },
+        "owaspTestingGuidelines": { "type": "boolean" }
+      }
+    }
+  }
+}
