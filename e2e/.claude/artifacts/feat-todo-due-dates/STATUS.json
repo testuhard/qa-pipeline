@@ -1,0 +1,21 @@
+{
+  "runId": "feat-todo-due-dates",
+  "mode": "standard",
+  "startedAt": "2026-05-22T00:00:00.000Z",
+  "updatedAt": "2026-05-22T00:12:00.000Z",
+  "completed": false,
+  "summary": null,
+  "agents": [
+    { "name": "Inspector",        "status": "done",    "note": "Report written; 1 confirmed HIGH bug found in source" },
+    { "name": "SelectorGatherer", "status": "skipped", "note": "Selectors verified from source" },
+    { "name": "Architect",        "status": "done",    "note": "9 test cases written (P0:2, P1:7); manual checklist produced" },
+    { "name": "Engineer",         "status": "done",    "note": "due-dates.spec.ts written; 9 tests across 2 describe blocks" },
+    { "name": "Sentinel",         "status": "done",    "note": "PASS — 1 file, 0 violations" },
+    { "name": "Healer",           "status": "done",    "note": "8 PASS, 1 CONFIRMED_BUG (TC-12); 1 bug report filed" },
+    { "name": "Scribe",           "status": "running", "note": "" }
+  ],
+  "gates": [
+    { "name": "GATE 1 — Test Plan Review",  "status": "approved", "decidedAt": "2026-05-22T00:04:00.000Z" },
+    { "name": "GATE 2 — Bug Report Review", "status": "approved", "decidedAt": "2026-05-22T00:12:00.000Z" }
+  ]
+}
