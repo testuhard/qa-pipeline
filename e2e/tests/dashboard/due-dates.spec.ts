@@ -148,4 +148,33 @@ test.describe('Dashboard — Due Dates (API)', () => {
       });
     });
   });
+
+  test('TC-16: should clear dueDate when PATCH /api/todos/:id with dueDate null [C]', { tag: ['@regression', '@api'] }, async ({ authenticatedPage, request }) => {
+    await test.step('1. Setup: Ensure seed todo t_2 has a due date', async () => {
+      const setRes = await request.patch('/api/todos/t_2', {
+        data: { dueDate: '2026-01-18' },
+      });
+      expect(setRes.status()).toBe(200);
+      const setBody = await setRes.json();
+      expect(setBody.todo.dueDate).toBe('2026-01-18');
+    });
+
+    await test.step('2. Action: PATCH /api/todos/t_2 with dueDate null', async () => {
+      const res = await request.patch('/api/todos/t_2', {
+        data: { dueDate: null },
+      });
+
+      await test.step('3. Verification: 200 and dueDate removed from response and list', async () => {
+        expect(res.status()).toBe(200);
+        const body = await res.json();
+        expect(body.todo.id).toBe('t_2');
+        expect(body.todo.dueDate).toBeUndefined();
+
+        const listRes = await request.get('/api/todos');
+        const list = await listRes.json();
+        const t2 = list.todos.find((t: { id: string }) => t.id === 't_2');
+        expect(t2?.dueDate).toBeUndefined();
+      });
+    });
+  });
 });
