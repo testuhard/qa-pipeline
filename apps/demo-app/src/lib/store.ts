@@ -14,6 +14,7 @@ export type Todo = {
   text: string;
   done: boolean;
   createdAt: string; // ISO timestamp
+  dueDate?: string;  // YYYY-MM-DD, optional
 };
 
 export type User = {
@@ -45,12 +46,14 @@ const seedTodos: Todo[] = [
     text: 'Review the qa-pipeline INSPECTOR report',
     done: true,
     createdAt: '2026-01-15T09:00:00.000Z',
+    dueDate: '2026-01-20',
   },
   {
     id: 't_2',
     text: 'Approve the test plan at GATE 1',
     done: false,
     createdAt: '2026-01-15T10:30:00.000Z',
+    dueDate: '2026-01-18',
   },
   {
     id: 't_3',
@@ -118,18 +121,19 @@ export const store = {
     );
   },
 
-  createTodo(text: string): Todo {
+  createTodo(text: string, dueDate?: string): Todo {
     const todo: Todo = {
       id: `t_${Math.random().toString(36).slice(2, 9)}`,
       text,
       done: false,
       createdAt: new Date().toISOString(),
+      ...(dueDate ? { dueDate } : {}),
     };
     getStore().todos.push(todo);
     return todo;
   },
 
-  updateTodo(id: string, patch: Partial<Pick<Todo, 'text' | 'done'>>): Todo | undefined {
+  updateTodo(id: string, patch: Partial<Pick<Todo, 'text' | 'done' | 'dueDate'>>): Todo | undefined {
     const todos = getStore().todos;
     const idx = todos.findIndex((t) => t.id === id);
     if (idx === -1) return undefined;
