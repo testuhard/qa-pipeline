@@ -46,3 +46,4 @@ coverage/
 # Local artifacts (per-developer agent runs not shared)
 # Note: demo run artifacts ARE committed under .claude/artifacts/demo-*/ for portfolio
 e2e/.claude/artifacts/local-*/
+e2e/.claude/artifacts/feat-todo-due-dates/STATUS.json
