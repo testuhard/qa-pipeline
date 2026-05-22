@@ -1,0 +1,1 @@
+Read `e2e/.claude/artifacts/$ARGUMENTS/DESCRIPTIONS.md` and print only the **commit message** section (everything under `## Commit message`), formatted as a plain text block ready to copy into `git commit -m`. If the file does not exist, list the available run IDs by running `ls e2e/.claude/artifacts/` and tell the user which ones have a DESCRIPTIONS.md.
