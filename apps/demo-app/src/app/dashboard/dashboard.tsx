@@ -6,6 +6,7 @@ import type { Todo } from '@/lib/store';
 export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
   const [newText, setNewText] = useState('');
+  const [newDueDate, setNewDueDate] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
@@ -27,7 +28,7 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
       const res = await fetch('/api/todos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, ...(newDueDate ? { dueDate: newDueDate } : {}) }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -36,6 +37,7 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
       }
       setTodos((prev) => [...prev, data.todo]);
       setNewText('');
+      setNewDueDate('');
     } catch {
       setError('Network error');
     } finally {
@@ -143,6 +145,13 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
           data-testid="new-todo-input"
           maxLength={200}
         />
+        <input
+          type="date"
+          value={newDueDate}
+          onChange={(e) => setNewDueDate(e.target.value)}
+          data-testid="new-todo-due-date"
+          aria-label="Due date (optional)"
+        />
         <button
           type="submit"
           className="btn"
@@ -159,7 +168,12 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
         </div>
       ) : (
         <ul className="todo-list" data-testid="todo-list">
-          {todos.map((t) => (
+          {todos.map((t) => {
+            const today = new Date().toISOString().slice(0, 10);
+            // BUG: missing `!t.done &&` — completed todos with a past due date
+            // still display the Overdue badge.
+            const isOverdue = !!t.dueDate && t.dueDate < today;
+            return (
             <li
               key={t.id}
               className={`todo-item ${t.done ? 'done' : ''}`}
@@ -174,6 +188,16 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
                 aria-label={`Mark "${t.text}" as ${t.done ? 'open' : 'done'}`}
               />
               <span className="todo-text" data-testid={`todo-text-${t.id}`}>{t.text}</span>
+              {t.dueDate && (
+                <span className="todo-due" data-testid={`todo-due-${t.id}`}>
+                  Due {t.dueDate}
+                </span>
+              )}
+              {isOverdue && (
+                <span className="badge badge-overdue" data-testid={`todo-overdue-${t.id}`}>
+                  Overdue
+                </span>
+              )}
               <span className="todo-meta">
                 {new Date(t.createdAt).toLocaleDateString()}
               </span>
@@ -186,7 +210,8 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
                 Delete
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
     </>

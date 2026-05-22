@@ -439,3 +439,26 @@ code, pre, .mono {
   gap: 8px;
   margin-top: 16px;
 }
+
+/* ── Due Date & Overdue Badge ─────────────────────── */
+
+.todo-due {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+}
+
+.badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
