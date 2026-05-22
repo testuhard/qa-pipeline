@@ -8,6 +8,7 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
   const [newText, setNewText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   const openCount = todos.filter((t) => !t.done).length;
   const doneCount = todos.filter((t) => t.done).length;
@@ -59,7 +60,10 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
     }
   }
 
-  async function deleteTodo(id: string) {
+  async function confirmDelete() {
+    if (!pendingDeleteId) return;
+    const id = pendingDeleteId;
+    setPendingDeleteId(null);
     const previous = todos;
     setTodos((prev) => prev.filter((t) => t.id !== id));
     const res = await fetch(`/api/todos/${id}`, { method: 'DELETE' });
@@ -71,6 +75,39 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
 
   return (
     <>
+      {pendingDeleteId && (
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="confirm-delete-title"
+          aria-describedby="confirm-delete-desc"
+          className="confirm-overlay"
+          data-testid="confirm-delete-dialog"
+        >
+          <div className="confirm-box">
+            <p id="confirm-delete-title"><strong>Delete todo?</strong></p>
+            <p id="confirm-delete-desc">This cannot be undone.</p>
+            <div className="confirm-actions">
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={confirmDelete}
+                data-testid="confirm-delete-confirm"
+              >
+                Delete
+              </button>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setPendingDeleteId(null)}
+                data-testid="confirm-delete-cancel"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="section-head">
         <h1>Todos</h1>
         <span className="eyebrow">{new Date().toLocaleDateString()}</span>
@@ -143,7 +180,7 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
               <button
                 type="button"
                 className="btn btn-danger btn-sm"
-                onClick={() => deleteTodo(t.id)}
+                onClick={() => setPendingDeleteId(t.id)}
                 data-testid={`todo-delete-${t.id}`}
               >
                 Delete
