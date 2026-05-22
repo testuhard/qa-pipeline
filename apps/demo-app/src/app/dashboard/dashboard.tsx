@@ -170,9 +170,7 @@ export function Dashboard({ initialTodos }: { initialTodos: Todo[] }) {
         <ul className="todo-list" data-testid="todo-list">
           {todos.map((t) => {
             const today = new Date().toISOString().slice(0, 10);
-            // BUG: missing `!t.done &&` — completed todos with a past due date
-            // still display the Overdue badge.
-            const isOverdue = !!t.dueDate && t.dueDate < today;
+            const isOverdue = !t.done && !!t.dueDate && t.dueDate < today;
             return (
             <li
               key={t.id}

@@ -133,11 +133,20 @@ export const store = {
     return todo;
   },
 
-  updateTodo(id: string, patch: Partial<Pick<Todo, 'text' | 'done' | 'dueDate'>>): Todo | undefined {
+  updateTodo(
+    id: string,
+    patch: Partial<Pick<Todo, 'text' | 'done'>> & { dueDate?: string | null }
+  ): Todo | undefined {
     const todos = getStore().todos;
     const idx = todos.findIndex((t) => t.id === id);
     if (idx === -1) return undefined;
-    todos[idx] = { ...todos[idx], ...patch };
+    const { dueDate, ...rest } = patch;
+    todos[idx] = { ...todos[idx], ...rest };
+    if (dueDate === null) {
+      delete todos[idx].dueDate;
+    } else if (dueDate !== undefined) {
+      todos[idx].dueDate = dueDate;
+    }
     return todos[idx];
   },
 

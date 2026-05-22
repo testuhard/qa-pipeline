@@ -15,7 +15,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
   }
 
-  const patch: { text?: string; done?: boolean; dueDate?: string } = {};
+  const patch: { text?: string; done?: boolean; dueDate?: string | null } = {};
   if (typeof body.done === 'boolean') patch.done = body.done;
   if (typeof body.text === 'string') {
     const text = body.text.trim();
@@ -30,7 +30,9 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     }
     patch.text = text;
   }
-  if (typeof body.dueDate === 'string') {
+  if (body.dueDate === null) {
+    patch.dueDate = null;
+  } else if (typeof body.dueDate === 'string') {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(body.dueDate)) {
       return NextResponse.json({ error: 'dueDate must be YYYY-MM-DD' }, { status: 400 });
     }
