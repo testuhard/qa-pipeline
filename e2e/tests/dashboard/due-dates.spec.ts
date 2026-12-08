@@ -42,9 +42,9 @@ test.describe('Dashboard — Due Dates', () => {
   });
 
   test('TC-9: should add a todo with a due date and persist the date label in the list [C]', { tag: ['@regression'] }, async ({ authenticatedPage }) => {
-    await test.step('1. Action: Add "Ship the release" with due date 2026-12-01', async () => {
+    await test.step('1. Action: Add "Ship the release" with due date 2099-12-01', async () => {
       await authenticatedPage.getByTestId('new-todo-input').fill('Ship the release');
-      await authenticatedPage.getByTestId('new-todo-due-date').fill('2026-12-01');
+      await authenticatedPage.getByTestId('new-todo-due-date').fill('2099-12-01');
       await authenticatedPage.getByTestId('add-todo-submit').click();
     });
 
@@ -54,7 +54,7 @@ test.describe('Dashboard — Due Dates', () => {
         .filter({ hasText: 'Ship the release' });
       await expect(newRow).toBeVisible();
       await expect(newRow.locator('[data-testid^="todo-due-"]')).toBeVisible();
-      await expect(newRow.locator('[data-testid^="todo-due-"]')).toHaveText('Due 2026-12-01');
+      await expect(newRow.locator('[data-testid^="todo-due-"]')).toHaveText('Due 2099-12-01');
       await expect(newRow.locator('[data-testid^="todo-overdue-"]')).not.toBeAttached();
     });
   });

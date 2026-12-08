@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { store } from '@/lib/store';
 import { getCurrentUser } from '@/lib/session';
 
-type Ctx = { params: { id: string } };
+type Ctx = { params: Promise<{ id: string }> };
 
 export async function PATCH(req: NextRequest, { params }: Ctx) {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   let body: { text?: string; done?: boolean; dueDate?: string | null };
@@ -39,16 +39,16 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     patch.dueDate = body.dueDate;
   }
 
-  const todo = store.updateTodo(params.id, patch);
+  const todo = store.updateTodo((await params).id, patch);
   if (!todo) return NextResponse.json({ error: 'Not found' }, { status: 404 });
   return NextResponse.json({ todo });
 }
 
 export async function DELETE(_req: NextRequest, { params }: Ctx) {
-  const user = getCurrentUser();
+  const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const ok = store.deleteTodo(params.id);
+  const ok = store.deleteTodo((await params).id);
   if (!ok) return NextResponse.json({ error: 'Not found' }, { status: 404 });
   return NextResponse.json({ ok: true });
 }

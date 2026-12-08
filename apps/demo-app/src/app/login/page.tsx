@@ -2,8 +2,8 @@ import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/session';
 import { LoginForm } from './login-form';
 
-export default function LoginPage() {
-  if (getCurrentUser()) redirect('/dashboard');
+export default async function LoginPage() {
+  if (await getCurrentUser()) redirect('/dashboard');
   return (
     <div className="shell">
       <header className="topbar">
