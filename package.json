@@ -24,5 +24,12 @@
   },
   "devDependencies": {
     "typescript": "5.5.4"
+  },
+  "pnpm": {
+    "overrides": {
+      "next>postcss": "^8.5.23",
+      "glob": "^14.0.6",
+      "minimatch@>=7.4.0": "^11.0.8"
+    }
   }
 }
